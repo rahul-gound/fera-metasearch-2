@@ -20,8 +20,9 @@ func FetchEngineResults(query, engine string, page int, language string) []RawRe
 	safeQuery := url.QueryEscape(query)
 	results := make([]RawResult, 0, 3)
 
+	engineLabel := titleCase(engine)
 	for i := 1; i <= 3; i++ {
-		title := fmt.Sprintf("%s result %d for %s", strings.Title(engine), i, query)
+		title := fmt.Sprintf("%s result %d for %s", engineLabel, i, query)
 		resultURL := fmt.Sprintf("https://%s.example.local/search?q=%s&page=%d&lang=%s&item=%d", engine, safeQuery, page, language, i)
 		description := fmt.Sprintf("Local-only placeholder result %d from %s for '%s'.", i, engine, query)
 
@@ -34,4 +35,11 @@ func FetchEngineResults(query, engine string, page int, language string) []RawRe
 	}
 
 	return results
+}
+
+func titleCase(value string) string {
+	if value == "" {
+		return value
+	}
+	return strings.ToUpper(value[:1]) + value[1:]
 }
