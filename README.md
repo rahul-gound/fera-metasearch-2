@@ -13,8 +13,11 @@ Everything runs on `localhost` with JSON-only communication between services.
 ```
 .
 ├── internal/search        # Go engine connectors (placeholder results)
+├── python_service/Dockerfile  # Python service container
 ├── python_service         # FastAPI quality layer
 ├── ui                     # Local UI assets
+├── Dockerfile             # Go backend container
+├── docker-compose.yml     # Local orchestration
 ├── main.go                # Go server entrypoint
 ├── go.mod                 # Go module definition
 └── README.md
@@ -77,8 +80,20 @@ go run .
 
 Visit: [http://localhost:8080](http://localhost:8080)
 
+## Running with Docker Compose
+
+```bash
+docker-compose up --build
+# Or use Docker Compose v2:
+# docker compose up --build
+```
+
+The Go service will use `PROCESS_SERVICE_URL` to reach the Python container at
+`http://python-service:5001/process`.
+
 ## Notes
 
 - The Go backend uses goroutines + `WaitGroup` to query engines concurrently.
 - `internal/search` currently returns **local placeholder results** (no external network calls). Replace those functions with real engine connectors if needed.
 - Data flow is JSON-only: UI → Go `/api/search` → Python `/process` → Go → UI.
+- Override the Python service endpoint by setting `PROCESS_SERVICE_URL`.

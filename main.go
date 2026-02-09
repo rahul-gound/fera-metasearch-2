@@ -7,6 +7,7 @@ import (
 	"errors"
 	"log"
 	"net/http"
+	"os"
 	"strings"
 	"sync"
 	"time"
@@ -15,13 +16,15 @@ import (
 )
 
 const (
-	serverAddress      = ":8080"
-	processServiceURL  = "http://localhost:5001/process"
-	processRequestTTL  = 5 * time.Second
-	defaultPage        = 1
-	defaultLanguage    = "en"
-	defaultEngineLabel = "local"
+	serverAddress            = ":8080"
+	defaultProcessServiceURL = "http://localhost:5001/process"
+	processRequestTTL        = 5 * time.Second
+	defaultPage              = 1
+	defaultLanguage          = "en"
+	defaultEngineLabel       = "local"
 )
+
+var processServiceURL = getProcessServiceURL()
 
 // SearchRequest defines the JSON payload received from the frontend.
 type SearchRequest struct {
@@ -216,4 +219,12 @@ func fallbackResults(results []search.RawResult) []ProcessedResult {
 		})
 	}
 	return processed
+}
+
+func getProcessServiceURL() string {
+	overrides := strings.TrimSpace(os.Getenv("PROCESS_SERVICE_URL"))
+	if overrides == "" {
+		return defaultProcessServiceURL
+	}
+	return overrides
 }
