@@ -222,9 +222,9 @@ func fallbackResults(results []search.RawResult) []ProcessedResult {
 }
 
 func getProcessServiceURL() string {
-	overrides := strings.TrimSpace(os.Getenv("PROCESS_SERVICE_URL"))
-	if overrides == "" {
+	envURL := strings.TrimSpace(os.Getenv("PROCESS_SERVICE_URL"))
+	if envURL == "" {
 		return defaultProcessServiceURL
 	}
-	return overrides
+	return envURL
 }
