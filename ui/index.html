@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local MetaSearch</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>Local MetaSearch</h1>
+        <p>Private, local-only metasearch across multiple engines.</p>
+        <form id="search-form">
+          <div class="search-row">
+            <input id="query" type="search" placeholder="Search locally" required />
+            <button type="submit">Search</button>
+          </div>
+          <div class="engine-row">
+            <label><input type="checkbox" name="engine" value="google" checked /> Google</label>
+            <label><input type="checkbox" name="engine" value="duckduckgo" checked /> DuckDuckGo</label>
+            <label><input type="checkbox" name="engine" value="bing" checked /> Bing</label>
+          </div>
+        </form>
+      </header>
+
+      <section class="meta">
+        <div id="status">Ready.</div>
+        <div class="metrics">
+          <span id="search-time">Search time: --</span>
+          <span id="total-results">Total results: --</span>
+        </div>
+      </section>
+
+      <section id="suggestions" class="suggestions"></section>
+      <section id="results" class="results"></section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
